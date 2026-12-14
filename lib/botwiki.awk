@@ -148,11 +148,11 @@ function setProject(pid,   o, oo, fn) {
           @fn(pid)
         }
 
-        if(pid ~ /error/) {
+        if(pid == "error") {
           stdErr("Unknown project id. Using default in project.cfg")
           Project["id"] = Config["default"]["id"]
         }
-        else if(pid == "" || pid ~ /unknown/ )  
+        else if(pid == "" || pid == "unknown")  
           Project["id"] = Config["default"]["id"]
         else
           Project["id"] = pid
@@ -162,7 +162,7 @@ function setProject(pid,   o, oo, fn) {
             for(oo in Config[o]) {
               if(oo == "data")
                 Project["data"] = Config[o][oo]          
-              else if(oo = "meta")
+              else if(oo == "meta")
                 Project["meta"] = Config[o][oo]          
             }
           } 
