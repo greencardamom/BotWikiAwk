@@ -1475,7 +1475,7 @@ function hidenewline(s) {
 #
 # Credit: Google Gemini and GreenC - April 2025
 #
-function titlecase(str,    small_words, parts, i, temp_num_parts, current_part, lower_part, cap_part, output_title, capitalize_next, is_first_word, last_word_index, pattern) {
+function titlecase(str,    small_words, parts, i, temp_num_parts, current_part, lower_part, cap_part, output_title, capitalize_next, is_first_word, last_word_index, pattern, is_last_word_part) {
 
     # Define the set of words that should generally remain lowercase
     small_words["a"] = 1; small_words["an"] = 1; small_words["the"] = 1

@@ -439,7 +439,7 @@ function bell(  a,i,ok, c) {
 # Requires ReCites to be defined globally eg. 
 #          ReCites = "[{][ ]{0,}[{]" ReSpace "(Cita web|Citeweb|Web cite)" ReSpace "[|][^}]+[}][ ]{0,}[}]"
 #
-function deflateUniversal(article,   c,i,field,sep,inner,inner2,r,k,open,open2,embed,a,cc,ii,newtl,codename,ReSpace,ReTemplate,ReEmbedded,ti) {
+function deflateUniversal(article,   c,i,field,sep,inner,inner2,r,k,open1,open2,embed,a,cc,ii,newtl,codename,ReSpace,ReTemplate,ReEmbedded,ti) {
 
   ti = IGNORECASE
   IGNORECASE = 1
@@ -752,7 +752,7 @@ function stopbutton(button,bb,  command,butt,i) {
   if(button ~ /[Aa]ction[ ]{0,}[=][ ]{0,}[Rr][Uu][Nn]/)
     return "RUN"
 
-  stdErr("ABORTED by stop button page. " name)
+  stdErr("ABORTED by stop button page.")
   while(bb++ < 5)  {                                          
     bell()
     sleep(2)
