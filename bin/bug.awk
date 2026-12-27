@@ -52,7 +52,7 @@ BEGIN {
 BEGIN {
 
   # skip any bots that have a custom version of this utility
-  if(BotName ~ "(medic|wm2") {      
+  if(BotName ~ "(medic|wm2)") {      
     print "See driverm.awk"
     exit
   }

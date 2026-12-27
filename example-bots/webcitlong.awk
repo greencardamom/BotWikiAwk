@@ -238,7 +238,7 @@ function webciteurl(url,  pa,pc,id,command,olurl,xurl,xurlbase,olurlbase,already
 
         # head -c needed to work around API bug that sends endless stream of data for certain IDs (eg. 5ZprY4O4g)
         # head will break the stream after 1024 bytes leaving wget with no output stream causing it to cease
-        command = Exe["wget"] Wget_opts "-q -O- 'http://www.webcitation.org/query?id=" id "&returnxml=true' | " Exe["head"] " -c 1024"
+        command = Exe["wget"] Wget_opts "-q -O- " shquote("http://www.webcitation.org/query?id=" id "&returnxml=true") " | " Exe["head"] " -c 1024"
         xml = sys2var(command)
 
         # <queryresult><error>Invalid snapshot ID 6ZQeKsigm requested.</error></queryresult>

@@ -53,7 +53,7 @@ BEGIN {
 BEGIN {
 
   # skip any bots that have a custom version of this utility
-  if(BotName ~ "(medic|wm2") {
+  if(BotName ~ "(medic|wm2)") {
     print "See driverm.awk"
     exit
   }
@@ -334,8 +334,7 @@ function corruption(pid,did,mid,    data,meta,a,namewiki,command) {
       stdErr("Unable to find " a[i] "namewiki.txt")
     else {
       namewiki = readfile(a[i] "namewiki.txt") 
-      gsub(/["]/,"\\\"",namewiki)
-      command = Exe["grep"] " -c \"" namewiki "\" " a[i] "article.txt"
+      command = Exe["grep"] " -cF -e " shquote(strip(namewiki)) " " shquote(a[i] "article.txt")
       if(sys2var(command) == "0") {
         print a[i]
       }

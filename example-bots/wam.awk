@@ -256,7 +256,7 @@ function main(article,c,i,s,a,j,pa,pc,pan,pp,hold,arg,argfield,field,sep,sep2,se
     if(hold["service"] == "wayback") {
 
       if(hold["date"] == "") {  # Date missing. Get nearest available date from Wayback API
-        command = "wget --header=\"Wayback-Api-Version: 2\" --post-data=\"url=" hold["url"] "&closest=before&statuscodes=200&statuscodes=203&statuscodes=206&tag=&timestamp=20070101\" -q -O- \"http://archive.org/wayback/available\""
+        command = "wget --header=\"Wayback-Api-Version: 2\" --post-data=" shquote("url=" hold["url"] "&closest=before&statuscodes=200&statuscodes=203&statuscodes=206&tag=&timestamp=20070101") " -q -O- \"http://archive.org/wayback/available\""
         api = sys2var(command)
         match(str, /(.*)(timestamp["][:] ["][^"]*["])(.*)/,sep2)
         if(sep2[2] !~ /"20070101"/) {
@@ -307,7 +307,7 @@ function main(article,c,i,s,a,j,pa,pc,pan,pp,hold,arg,argfield,field,sep,sep2,se
           hold["webarchivedate"] = hold["date"]
         else {
           hold["webciteid"] = strip(pa[2])
-          command = Exe["base62"] " \"" hold["webciteid"] "\""
+          command = Exe["base62"] " " shquote(hold["webciteid"])
           rawdate = sys2var(command)
           if(rawdate == "error") {
             hold["webarchivedate"] = hold["date"]

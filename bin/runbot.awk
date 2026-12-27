@@ -175,7 +175,7 @@ function main(pid,fid,dry,   dateb,cwd,command,drymode,fish,scale,datee,datef,ac
 function gridfireJsub(auth, drymode, pid,    i,a,command) {
 
   for(i = 1; i <= splitn(auth, a, i); i++) {
-    command = "jsub -N tools.botwikiawk-" BotName "-" i " -o " Project["meta"] "gridlog" " -quiet -j y -cwd -once -- " Exe["driver"] " -e " Engine " -d " drymode " -p " shquote(pid) " -n \"" shquote(a[i])  "\""  # an extra "" is needed around -n 
+    command = "jsub -N tools.botwikiawk-" BotName "-" i " -o " Project["meta"] "gridlog" " -quiet -j y -cwd -once -- " Exe["driver"] " -e " Engine " -d " drymode " -p " shquote(pid) " -n " shquote(shquote(a[i]))  # quoted twice: jsub passes it through a second shell
     print command
     sys2var(command)
     sleep(_delay, "unix")

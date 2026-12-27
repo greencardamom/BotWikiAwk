@@ -163,7 +163,7 @@ function freezeurl(url,  c, i, field, command, xml) {
       if(Mode == "find") # Do this to avoid calling the API 
         return "none"
 
-      command = Exe["wget"] Wget_opts "-q -O- '" url "'"
+      command = Exe["wget"] Wget_opts "-q -O- " shquote(url)
       xml = sys2var(command)
       
       c = patsplit(xml, field, /[<][Aa] href[^>]*[>]/)
